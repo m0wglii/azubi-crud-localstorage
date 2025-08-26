@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Übung 4 – Datenstruktur & Validierung</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Übung 4: Datenstruktur &amp; Validierung (Objekte)</h1>
+      <p class="intro">
+        Ziel: Einträge als <strong>Objekte</strong> speichern (z.B.
+        <code>&#123; id, title, note, createdAt &#125;</code>) – mit
+        <strong>Validierung</strong> (Titel ist Pflicht) und Bearbeiten/Löschen.
+      </p>
+
+      <section class="card">
+        <label for="titleInput" class="label">Titel (Pflicht)</label>
+        <input
+          id="titleInput"
+          class="input"
+          type="text"
+          placeholder="z. B. Einkauf"
+        />
+
+        <label for="noteInput" class="label">Notiz (optional)</label>
+        <textarea
+          id="noteInput"
+          class="input input--textarea"
+          rows="3"
+          placeholder="z. B. Milch, Brot, Tomaten …"
+        ></textarea>
+
+        <div class="btn-row">
+          <button id="addBtn" type="button">Hinzufügen</button>
+          <button id="showBtn" type="button">Liste anzeigen</button>
+          <button id="clearBtn" type="button">Alle Einträge löschen</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <h2>Liste</h2>
+        <ul id="list" class="list" aria-live="polite"></ul>
+
+        <details class="hint">
+          <summary>Tipps</summary>
+          <ul>
+            <li>
+              Arrays/Objekte mit <code>JSON.stringify</code> speichern und mit
+              <code>JSON.parse</code> lesen.
+            </li>
+            <li>IDs z.B. mit <code>Date.now()</code> erzeugen.</li>
+          </ul>
+        </details>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

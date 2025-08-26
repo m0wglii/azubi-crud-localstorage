@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Übung 1 – LocalStorage-Grundlagen</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Übung 1: LocalStorage-Grundlagen</h1>
+      <p class="intro">
+        Ziel: Einen einzelnen Text im Browser speichern und wieder anzeigen –
+        mit <code>localStorage</code>. Nutze die Buttons unten und zeige den
+        gespeicherten Wert im Bereich „Ausgabe“ an.
+      </p>
+
+      <section class="card">
+        <label for="noteInput" class="label">Text eingeben</label>
+        <input
+          id="noteInput"
+          class="input"
+          type="text"
+          placeholder="z.B. Meine erste Notiz"
+        />
+
+        <div class="btn-row">
+          <button id="saveBtn" type="button">Speichern</button>
+          <button id="showBtn" type="button">Anzeigen</button>
+          <button id="deleteBtn" type="button">Löschen</button>
+        </div>
+
+        <p id="status" class="status"></p>
+
+        <h2>Ausgabe</h2>
+        <div id="display" class="display"></div>
+      </section>
+
+      <details class="hint">
+        <summary>Hinweis: Wo finde ich LocalStorage in den DevTools?</summary>
+        Öffne die Entwickler-Tools (F12) → Tab
+        <strong>Application</strong>/<strong>Speicher</strong> →
+        <strong>Local Storage</strong>.
+      </details>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

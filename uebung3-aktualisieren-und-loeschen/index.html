@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Übung 3 – Einträge aktualisieren & löschen</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Übung 3: Einträge aktualisieren &amp; löschen</h1>
+      <p class="intro">
+        Ziel: Vorhandene Listeneinträge <strong>bearbeiten (UPDATE)</strong> und
+        <strong>löschen (DELETE)</strong>. Du nutzt weiter
+        <code>localStorage</code> und ein Array.
+      </p>
+
+      <section class="card">
+        <label for="itemInput" class="label">Eintrag</label>
+        <input
+          id="itemInput"
+          class="input"
+          type="text"
+          placeholder="z. B. Tomaten"
+        />
+
+        <div class="btn-row">
+          <button id="addBtn" type="button">Hinzufügen</button>
+          <button id="showBtn" type="button">Liste anzeigen</button>
+          <button id="clearBtn" type="button">Alle Einträge löschen</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <h2>Liste</h2>
+        <ul id="list" class="list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

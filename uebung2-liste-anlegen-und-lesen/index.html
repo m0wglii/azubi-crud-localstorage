@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Übung 2 – Einfache Liste anlegen & lesen</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Übung 2: Einfache Liste anlegen & lesen</h1>
+      <p class="intro">
+        Ziel: Mehrere Einträge als <strong>Array</strong> im
+        <code>localStorage</code> speichern und anzeigen. Du lernst
+        <code>JSON.stringify</code> &amp; <code>JSON.parse</code> zu verwenden.
+      </p>
+
+      <section class="card">
+        <label for="itemInput" class="label">Neuer Eintrag</label>
+        <input
+          id="itemInput"
+          class="input"
+          type="text"
+          placeholder="z. B. Tomaten"
+        />
+
+        <div class="btn-row">
+          <button id="addBtn" type="button">Hinzufügen</button>
+          <button id="showBtn" type="button">Liste anzeigen</button>
+          <button id="clearBtn" type="button">Alle Einträge löschen</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <h2>Liste</h2>
+        <ul id="list" class="list" aria-live="polite"></ul>
+      </section>
+
+      <details class="hint">
+        <summary>Hinweis: LocalStorage als Array nutzen</summary>
+        Speichere Arrays/Objekte immer als Text mit
+        <code>JSON.stringify</code> und lies sie mit
+        <code>JSON.parse</code> zurück. Wenn der Schlüssel noch nicht existiert,
+        starte mit einem leeren Array <code>[]</code>.
+      </details>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

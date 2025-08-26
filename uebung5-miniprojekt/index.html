@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Übung 5 – Mini-Projekt CRUD-App</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Übung 5: Mini-Projekt – CRUD mit LocalStorage</h1>
+      <p class="intro">
+        Ziel: Eine kleine App mit
+        <strong>Erstellen, Anzeigen, Bearbeiten, Löschen</strong> (CRUD),
+        Speicherung als <strong>Objekte</strong> im
+        <code>localStorage</code> und einem
+        <strong>Status</strong> („offen/erledigt“).
+        <br />
+        Bonus (optional): Filtern nach Status und Suche.
+      </p>
+
+      <section class="card">
+        <label for="titleInput" class="label">Titel (Pflicht)</label>
+        <input
+          id="titleInput"
+          class="input"
+          type="text"
+          placeholder="z. B. Aufgabe planen"
+        />
+
+        <label for="noteInput" class="label">Notiz (optional)</label>
+        <textarea
+          id="noteInput"
+          class="input input--textarea"
+          rows="3"
+          placeholder="z. B. kurze Beschreibung …"
+        ></textarea>
+
+        <div class="btn-row">
+          <button id="addBtn" type="button">Hinzufügen</button>
+          <button id="showBtn" type="button">Liste anzeigen</button>
+          <button id="clearBtn" type="button">Alle Einträge löschen</button>
+        </div>
+
+        <div class="toolbar">
+          <select id="filterSelect" aria-label="Filter">
+            <option value="all">Alle</option>
+            <option value="open">Nur offen</option>
+            <option value="done">Nur erledigt</option>
+          </select>
+          <input id="searchInput" type="text" placeholder="Suche (optional)" />
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <h2>Liste</h2>
+        <ul id="list" class="list" aria-live="polite"></ul>
+
+        <details class="hint">
+          <summary>Tipp: Automatisch nach dem Laden starten</summary>
+          Du kannst Code ausführen, sobald das HTML fertig geladen ist:
+          <code
+            >document.addEventListener('DOMContentLoaded', () => { /* dein
+            Startcode */ })</code
+          >
+        </details>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
