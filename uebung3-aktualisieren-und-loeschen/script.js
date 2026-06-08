@@ -31,26 +31,21 @@
 //   - Eingabefeld leeren (input.value = '')
 //   - Liste neu aufbauen (Funktion aus Aufgabe 4 aufrufen)
 
-// TODO 4: Liste im DOM aufbauen (Funktion baueListeNeuAuf):
+// TODO 4: Liste im DOM aufbauen (EventListener direkt integriert):
 //   - ul#list leeren (innerHTML = '')
 //   - für jeden Eintrag ein <li> erstellen, darin:
 //       <span>TEXT</span>, <button>Bearbeiten</button>, <button>Löschen</button>
-//   - am Ende: die Event-Listener aus Aufgabe 5 registrieren
+//   - EventListener direkt beim Erstellen registrieren:
+//       - Bearbeiten: input mit items[index] füllen, editingIndex setzen, Button-Text ändern
+//       - Löschen: items.splice(index, 1), localStorage aktualisieren, Liste neu aufbauen
+//                  Falls dieser Index gerade bearbeitet wird -> Bearbeitungsmodus beenden
 
-// TODO 5: Event-Listener für Bearbeiten/Löschen registrieren (Funktion registriereButtonEvents):
-//   - Bearbeiten-Buttons:
-//       beim Klick -> input mit items[index] füllen; editingIndex = index;
-//       Add-Button-Text = „Änderung speichern“; Status setzen
-//   - Löschen-Buttons:
-//       items.splice(index, 1); localStorage aktualisieren; Liste neu aufbauen; Status „Eintrag gelöscht.“
-//       wenn gerade dieser Index bearbeitet wurde -> Bearbeitungsmodus beenden (editingIndex=null, Buttontext „Hinzufügen“, input leeren)
-
-// TODO 6: „Liste anzeigen“-Button (#showBtn):
+// TODO 5: „Liste anzeigen“-Button (#showBtn):
 //   - Text aus localStorage holen; wenn null -> items = []; sonst items = JSON.parse(text)
 //   - Liste neu aufbauen (baueListeNeuAuf())
 //   - Status abhängig von items.length setzen („Liste angezeigt.“ / „Keine Einträge vorhanden.“)
 
-// TODO 7: „Alle Einträge löschen“-Button (#clearBtn):
+// TODO 6: „Alle Einträge löschen“-Button (#clearBtn):
 //   - localStorage.removeItem(STORAGE_KEY)
 //   - items = []; listEl.innerHTML=''
 //   - editingIndex = null; Add-Button-Text = „Hinzufügen“; input leeren

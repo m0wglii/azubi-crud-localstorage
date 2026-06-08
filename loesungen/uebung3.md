@@ -52,69 +52,53 @@ addBtn.addEventListener('click', () => {
 });
 
 
-// TODO 4: Liste im DOM aufbauen (Funktion baueListeNeuAuf):
+// TODO 4: Liste im DOM aufbauen (EventListener direkt integriert):
 function baueListeNeuAuf() {
     listEl.innerHTML = '';
 
-    items.forEach((eintrag, index) => {
+    items.forEach((element, index) => {
         const li = document.createElement('li');
 
-        const spanText = document.createElement('span');
-        spanText.textContent = eintrag;
+        const span = document.createElement('span');
+        span.textContent = element;
 
-        const editBtn = document.createElement('button');
-        editBtn.textContent = 'Bearbeiten';
+        const bearbeitenBtn = document.createElement('button');
+        bearbeitenBtn.textContent = 'Bearbeiten';
 
-        const delBtn = document.createElement('button');
-        delBtn.textContent = 'Löschen';
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = 'Löschen';
 
-        li.appendChild(spanText);
-        li.appendChild(editBtn);
-        li.appendChild(delBtn);
-
+        li.appendChild(span);
+        li.appendChild(bearbeitenBtn);
+        li.appendChild(deleteBtn);
         listEl.appendChild(li);
-    });
-
-    registriereButtonEvents();
-}
-
-
-// TODO 5: Event-Listener für Bearbeiten/Löschen registrieren (Funktion registriereButtonEvents):
-function registriereButtonEvents() {
-    // Alle <li>-Elemente durchgehen, Buttons in jedem Eintrag separat zuweisen
-    const eintraege = listEl.querySelectorAll('li');
-    eintraege.forEach((li, index) => {
-        const buttons = li.querySelectorAll('button');
-        const editBtn = buttons[0];
-        const delBtn = buttons[1];
 
         // Bearbeiten
-        editBtn.addEventListener('click', () => {
-            input.value = items[index];
-            editingIndex = index;
-            addBtn.textContent = 'Änderung speichern';
-            statusEl.textContent = `Bearbeiten: Eintrag ${index + 1} geladen.`;
-        });
+        bearbeitenBtn.addEventListener('click', () => {
+        input.value        = element;
+        editingIndex       = index;
+        addBtn.textContent = 'Änderung speichern';
+    });
 
         // Löschen
-        delBtn.addEventListener('click', () => {
-            items.splice(index, 1);
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        deleteBtn.addEventListener('click', () => {
+        items.splice(index, 1);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
 
-            if (editingIndex === index) {
-                editingIndex = null;
-                addBtn.textContent = 'Hinzufügen';
-                input.value = '';
-            }
+        // Failsave: Bearbeitungsmodus beenden falls dieser Eintrag gerade bearbeitet wird
+        if (editingIndex === index) {
+            editingIndex       = null;
+            addBtn.textContent = 'Hinzufügen';
+            input.value        = '';
+        }
 
-            baueListeNeuAuf();
-            statusEl.textContent = 'Eintrag gelöscht.';
-        });
-    });
+    baueListeNeuAuf();
+    statusEl.textContent = 'Eintrag gelöscht.';
+});
 }
 
 
-// TODO 6: „Liste anzeigen“-Button (#showBtn):
+// TODO 5: „Liste anzeigen“-Button (#showBtn):
 showBtn.addEventListener('click', () => {
     const text = localStorage.getItem(STORAGE_KEY);
     items = text === null ? [] : JSON.parse(text);
@@ -123,7 +107,7 @@ showBtn.addEventListener('click', () => {
 });
 
 
-// TODO 7: „Alle Einträge löschen“-Button (#clearBtn):
+// TODO 6: „Alle Einträge löschen“-Button (#clearBtn):
 clearBtn.addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEY);
     items = [];
