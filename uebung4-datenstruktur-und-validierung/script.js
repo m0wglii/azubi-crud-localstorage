@@ -42,24 +42,17 @@
 //       - darin zwei <span>: erster für title (immer), zweiter für note (nur falls nicht leer)
 //       - danach zwei Buttons: „Bearbeiten“, „Löschen“
 //     Reihenfolge im <li>: [Textcontainer] [Bearbeiten] [Löschen]
-//   - am Ende: registriereButtonEvents() aufrufen
+//   - EventListener direkt beim Erstellen registrieren:
+//       - Bearbeiten: Inputs füllen, editingId setzen, Button-Text ändern
+//       - Löschen: Objekt entfernen, localStorage aktualisieren, Liste neu aufbauen
+//                  Falls dieses Objekt gerade bearbeitet wird -> Bearbeitungsmodus beenden
 
-// TODO 5: Event-Listener für Bearbeiten/Löschen (Funktion registriereButtonEvents):
-//   - Über alle <li> iterieren, Buttons je Eintrag auslesen
-//   - Bearbeiten-Button:
-//       -> Inputs mit Werten des Objekts füllen; editingId = obj.id
-//       -> Add-Button-Text „Änderung speichern“; Status setzen
-//   - Löschen-Button:
-//       -> items = items.filter(x => x.id !== obj.id)
-//       -> localStorage aktualisieren; Liste neu aufbauen; Status „Eintrag gelöscht.“
-//       -> Falls gerade dieses Objekt bearbeitet wurde: Bearbeitungsmodus beenden
-
-// TODO 6: „Liste anzeigen“-Button (#showBtn):
+// TODO 5: „Liste anzeigen“-Button (#showBtn):
 //   - Text aus localStorage holen; items = (null ? [] : JSON.parse(text))
 //   - Liste neu aufbauen (baueListeNeuAuf())
 //   - Status je nach items.length setzen („Liste angezeigt.“ / „Keine Einträge vorhanden.“)
 
-// TODO 7: „Alle Einträge löschen“-Button (#clearBtn):
+// TODO 6: „Alle Einträge löschen“-Button (#clearBtn):
 //   - localStorage.removeItem(STORAGE_KEY)
 //   - items = []; listEl.innerHTML=''
 //   - editingId = null; Add-Button-Text „Hinzufügen“; Inputs leeren

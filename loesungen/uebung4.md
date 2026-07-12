@@ -62,14 +62,14 @@ addBtn.addEventListener('click', () => {
     baueListeNeuAuf();
 });
 
-// TODO 4: Liste im DOM aufbauen:
+// TODO 4: Liste im DOM aufbauen (EventListener direkt integriert):
 function baueListeNeuAuf() {
     listEl.innerHTML = '';
 
     items.forEach((obj) => {
         const li = document.createElement('li');
 
-        // Textcontainer (ohne Klassen)
+        // Textcontainer
         const textBox = document.createElement('div');
         const titleSpan = document.createElement('span');
         titleSpan.textContent = obj.title;
@@ -90,26 +90,12 @@ function baueListeNeuAuf() {
         li.appendChild(textBox);
         li.appendChild(editBtn);
         li.appendChild(delBtn);
-
         listEl.appendChild(li);
-    });
-
-    registriereButtonEvents();
-}
-
-// TODO 5: Event-Listener für Bearbeiten/Löschen:
-function registriereButtonEvents() {
-    const eintraege = listEl.querySelectorAll('li');
-    eintraege.forEach((li, index) => {
-        const buttons = li.querySelectorAll('button');
-        const editBtn = buttons[0];
-        const delBtn  = buttons[1];
 
         // Bearbeiten
         editBtn.addEventListener('click', () => {
-            const obj = items[index];
             titleInput.value = obj.title;
-            noteInput.value  = obj.note || '';
+            noteInput.value = obj.note || '';
             editingId = obj.id;
             addBtn.textContent = 'Änderung speichern';
             statusEl.textContent = `Bearbeiten: ${obj.title}`;
@@ -117,15 +103,15 @@ function registriereButtonEvents() {
 
         // Löschen
         delBtn.addEventListener('click', () => {
-            const obj = items[index];
             items = items.filter((x) => x.id !== obj.id);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
 
+            // Failsafe: Bearbeitungsmodus beenden falls dieses Objekt gerade bearbeitet wird
             if (editingId === obj.id) {
                 editingId = null;
                 addBtn.textContent = 'Hinzufügen';
                 titleInput.value = '';
-                noteInput.value  = '';
+                noteInput.value = '';
             }
 
             baueListeNeuAuf();
@@ -134,7 +120,7 @@ function registriereButtonEvents() {
     });
 }
 
-// TODO 6: „Liste anzeigen“-Button:
+// TODO 5: „Liste anzeigen“-Button:
 showBtn.addEventListener('click', () => {
     const text = localStorage.getItem(STORAGE_KEY);
     items = text === null ? [] : JSON.parse(text);
@@ -142,7 +128,7 @@ showBtn.addEventListener('click', () => {
     statusEl.textContent = items.length > 0 ? 'Liste angezeigt.' : 'Keine Einträge vorhanden.';
 });
 
-// TODO 7: „Alle Einträge löschen“-Button:
+// TODO 6: „Alle Einträge löschen“-Button:
 clearBtn.addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEY);
     items = [];
