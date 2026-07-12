@@ -36,7 +36,7 @@
 //   - für jeden Eintrag ein <li> erstellen, darin:
 //       <span>TEXT</span>, <button>Bearbeiten</button>, <button>Löschen</button>
 //   - EventListener direkt beim Erstellen registrieren:
-//       - Bearbeiten: input mit items[index] füllen, editingIndex setzen, Button-Text ändern
+//       - Bearbeiten: input mit items[index] füllen, editingIndex setzen, Button-Text ändern, Status setzen
 //       - Löschen: items.splice(index, 1), localStorage aktualisieren, Liste neu aufbauen
 //                  Falls dieser Index gerade bearbeitet wird -> Bearbeitungsmodus beenden
 

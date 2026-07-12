@@ -94,9 +94,9 @@ function baueListeNeuAuf() {
 
         // Bearbeiten
         editBtn.addEventListener('click', () => {
-            titleInput.value   = obj.title;
-            noteInput.value    = obj.note || '';
-            editingId          = obj.id;
+            titleInput.value = obj.title;
+            noteInput.value = obj.note || '';
+            editingId = obj.id;
             addBtn.textContent = 'Änderung speichern';
             statusEl.textContent = `Bearbeiten: ${obj.title}`;
         });
@@ -106,12 +106,12 @@ function baueListeNeuAuf() {
             items = items.filter((x) => x.id !== obj.id);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
 
-            // Failsave: Bearbeitungsmodus beenden falls dieses Objekt gerade bearbeitet wird
+            // Failsafe: Bearbeitungsmodus beenden falls dieses Objekt gerade bearbeitet wird
             if (editingId === obj.id) {
-                editingId          = null;
+                editingId = null;
                 addBtn.textContent = 'Hinzufügen';
-                titleInput.value   = '';
-                noteInput.value    = '';
+                titleInput.value = '';
+                noteInput.value = '';
             }
 
             baueListeNeuAuf();

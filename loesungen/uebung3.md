@@ -75,26 +75,28 @@ function baueListeNeuAuf() {
 
         // Bearbeiten
         bearbeitenBtn.addEventListener('click', () => {
-        input.value        = element;
-        editingIndex       = index;
-        addBtn.textContent = 'Änderung speichern';
-    });
+            input.value = element;
+            editingIndex = index;
+            addBtn.textContent = 'Änderung speichern';
+            statusEl.textContent = `Bearbeiten: Eintrag ${index + 1} geladen.`;
+        });
 
         // Löschen
         deleteBtn.addEventListener('click', () => {
-        items.splice(index, 1);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            items.splice(index, 1);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
 
-        // Failsave: Bearbeitungsmodus beenden falls dieser Eintrag gerade bearbeitet wird
-        if (editingIndex === index) {
-            editingIndex       = null;
-            addBtn.textContent = 'Hinzufügen';
-            input.value        = '';
-        }
+            // Failsafe: Bearbeitungsmodus beenden falls dieser Eintrag gerade bearbeitet wird
+            if (editingIndex === index) {
+                editingIndex = null;
+                addBtn.textContent = 'Hinzufügen';
+                input.value = '';
+            }
 
-    baueListeNeuAuf();
-    statusEl.textContent = 'Eintrag gelöscht.';
-});
+            baueListeNeuAuf();
+            statusEl.textContent = 'Eintrag gelöscht.';
+        });
+    });
 }
 
 

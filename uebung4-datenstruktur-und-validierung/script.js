@@ -40,7 +40,7 @@
 //   - pro Objekt:
 //       - einen "Textcontainer" (z. B. div) erstellen
 //       - darin zwei <span>: erster für title (immer), zweiter für note (nur falls nicht leer)
-//       - danach zwei Buttons: „Bearbeiten", „Löschen"
+//       - danach zwei Buttons: „Bearbeiten“, „Löschen“
 //     Reihenfolge im <li>: [Textcontainer] [Bearbeiten] [Löschen]
 //   - EventListener direkt beim Erstellen registrieren:
 //       - Bearbeiten: Inputs füllen, editingId setzen, Button-Text ändern
